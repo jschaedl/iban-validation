@@ -47,6 +47,7 @@ final class ValidatorTest extends TestCase
         yield ['BH67BMAG00001299123456'];
         yield ['BI4210000100010000332045181'];
         yield ['BR1800360305000010009795493C1'];
+        yield ['BR6699999A03000010009795493C1'];
         yield ['BY13NBRB3600900000002Z00AB00'];
         yield ['CH9300762011623852957'];
         yield ['CR05015202001026284066'];

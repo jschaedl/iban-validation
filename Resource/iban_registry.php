@@ -1,6 +1,6 @@
 <?php
 
-// iban_registry_202512r101.txt
+// iban_registry_202609r103.txt
 
 return
  [
@@ -176,17 +176,17 @@ return
      ],
      'BR' => [
          'country_name' => 'Brazil',
-         'iban_structure' => 'BR2!n8!n5!n10!n1!a1!c',
-         'bban_structure' => '8!n5!n10!n1!a1!c',
-         'iban_regex' => '/^BR\\d{2}\\d{8}\\d{5}\\d{10}[A-Z]{1}[A-Z0-9]{1}$/',
-         'bban_regex' => '/^\\d{8}\\d{5}\\d{10}[A-Z]{1}[A-Z0-9]{1}$/',
+         'iban_structure' => 'BR2!n8!c5!n10!n1!c1!c',
+         'bban_structure' => '8!c5!n10!n1!c1!c',
+         'iban_regex' => '/^BR\\d{2}[A-Z0-9]{8}\\d{5}\\d{10}[A-Z0-9]{1}[A-Z0-9]{1}$/',
+         'bban_regex' => '/^[A-Z0-9]{8}\\d{5}\\d{10}[A-Z0-9]{1}[A-Z0-9]{1}$/',
          'iban_length' => 29,
          'bban_length' => 25,
-         'iban_electronic_format_example' => 'BR1800360305000010009795493C1',
-         'iban_print_format_example' => 'BR18 0036 0305 0000 1000 9795 493C 1',
+         'iban_electronic_format_example' => 'BR6699999A03000010009795493C1',
+         'iban_print_format_example' => 'BR66 9999 9A03 0000 1000 9795 493C 1',
          'bank_identifier_position' => '1-8',
-         'bank_identifier_structure' => '8!n',
-         'bank_identifier_regex' => '/^\\d{8}$/',
+         'bank_identifier_structure' => '8!c',
+         'bank_identifier_regex' => '/^[A-Z0-9]{8}$/',
          'branch_identifier_position' => '9-13',
          'branch_identifier_structure' => '5!n',
          'branch_identifier_regex' => '/^\\d{5}$/',

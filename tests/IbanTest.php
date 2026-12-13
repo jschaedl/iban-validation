@@ -123,6 +123,7 @@ final class IbanTest extends TestCase
         yield 'SK' => ['SK3112000000198742637541', '1200'];
         yield 'JO' => ['JO94CBJO0010000000000131000302', 'CBJO'];
         yield 'TR' => ['TR330006100519786457841326', '00061'];
+        yield 'BR, alphanumeric bank identifier (r103)' => ['BR6699999A03000010009795493C1', '99999A03'];
     }
 
     /**
