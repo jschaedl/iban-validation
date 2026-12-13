@@ -17,6 +17,7 @@ use Iban\Validation\Exception\InvalidLengthException;
 use Iban\Validation\Iban;
 use Iban\Validation\Swift\Exception\UnsupportedCountryCodeException;
 use Iban\Validation\Validator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class ValidatorTest extends TestCase
@@ -33,7 +34,7 @@ final class ValidatorTest extends TestCase
         ]);
     }
 
-    public function validIbanDataProvider(): iterable
+    public static function validIbanDataProvider(): iterable
     {
         yield ['AD1200012030200359100100'];
         yield ['AE070331234567890123456'];
@@ -126,9 +127,7 @@ final class ValidatorTest extends TestCase
         yield ['YE15CBYE0001018861234567891234'];
     }
 
-    /**
-     * @dataProvider validIbanDataProvider
-     */
+    #[DataProvider('validIbanDataProvider')]
     public function test_valid_ibans(string $iban): void
     {
         self::assertTrue(
@@ -137,7 +136,7 @@ final class ValidatorTest extends TestCase
         );
     }
 
-    public function invalidIbanDataProvider()
+    public static function invalidIbanDataProvider()
     {
         yield ['AD1200012030200359100120'];
         yield ['AT611904300234573221'];
@@ -148,9 +147,7 @@ final class ValidatorTest extends TestCase
         yield ['MCBKCWCU25727002'];
     }
 
-    /**
-     * @dataProvider invalidIbanDataProvider
-     */
+    #[DataProvider('invalidIbanDataProvider')]
     public function test_invalid_ibans($iban): void
     {
         self::assertFalse(
@@ -158,9 +155,7 @@ final class ValidatorTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider invalidIbanDataProvider
-     */
+    #[DataProvider('invalidIbanDataProvider')]
     public function test_validate_throws_RuntimeException_on_invalid_ibans($iban): void
     {
         $this->expectException(\RuntimeException::class);
@@ -277,16 +272,14 @@ final class ValidatorTest extends TestCase
     /**
      * Check digits 00, 01 and 99 are congruent mod 97 to 97, 98 and 02, but ISO 13616 only allows 02-98.
      */
-    public function checksumAliasDataProvider(): iterable
+    public static function checksumAliasDataProvider(): iterable
     {
         yield 'alias 99 of 02' => ['DE99370400440000000024', 'DE02370400440000000024'];
         yield 'alias 01 of 98' => ['DE01370400440000000042', 'DE98370400440000000042'];
         yield 'alias 00 of 97' => ['DE00370400440000000060', 'DE97370400440000000060'];
     }
 
-    /**
-     * @dataProvider checksumAliasDataProvider
-     */
+    #[DataProvider('checksumAliasDataProvider')]
     public function test_iban_validation_rejects_checksum_aliases(string $aliasIban, string $validIban): void
     {
         self::assertTrue($this->validator->validate(new Iban($validIban)));

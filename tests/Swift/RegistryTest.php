@@ -14,6 +14,7 @@ namespace Iban\Validation\Tests\Swift;
 use Iban\Validation\Swift\Exception\UnsupportedCountryCodeException;
 use Iban\Validation\Swift\Registry;
 use Iban\Validation\Swift\RegistryLoaderInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class RegistryTest extends TestCase
@@ -44,9 +45,7 @@ final class RegistryTest extends TestCase
         self::assertEquals(8, $registry->getBbanBankIdentifierEndPos('DE'));
     }
 
-    /**
-     * @dataProvider bankIdentifierPositionProvider
-     */
+    #[DataProvider('bankIdentifierPositionProvider')]
     public function test_it_should_parse_the_bank_identifier_position(string $position, int $expectedStartPos, int $expectedEndPos): void
     {
         $registry = new Registry(new class($position) implements RegistryLoaderInterface {
@@ -64,7 +63,7 @@ final class RegistryTest extends TestCase
         self::assertSame($expectedEndPos, $registry->getBbanBankIdentifierEndPos('XX'));
     }
 
-    public function bankIdentifierPositionProvider(): iterable
+    public static function bankIdentifierPositionProvider(): iterable
     {
         yield 'single-digit range' => ['1-8', 0, 8];
         yield 'range not starting at 1' => ['2-6', 1, 6];
