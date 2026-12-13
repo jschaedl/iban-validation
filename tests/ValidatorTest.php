@@ -247,6 +247,48 @@ final class ValidatorTest extends TestCase
         $this->validator->validate(new Iban('DE90 3704 0044 0532 0130 00'), throw: true);
     }
 
+    public function test_invalid_checksum_exception_names_the_checksum_that_validates(): void
+    {
+        try {
+            $this->validator->validate(new Iban('DE90 3704 0044 0532 0130 00'), throw: true);
+            self::fail('expected InvalidChecksumException');
+        } catch (InvalidChecksumException $exception) {
+            self::assertSame('89', $exception->getValidChecksum());
+        }
+
+        try {
+            $this->validator->validate(new Iban('SA0080000000608010167519'), throw: true);
+            self::fail('expected InvalidChecksumException');
+        } catch (InvalidChecksumException $exception) {
+            self::assertSame('03', $exception->getValidChecksum());
+        }
+    }
+
+    /**
+     * Check digits 00, 01 and 99 are congruent mod 97 to 97, 98 and 02, but ISO 13616 only allows 02-98.
+     */
+    public function checksumAliasDataProvider(): iterable
+    {
+        yield 'alias 99 of 02' => ['DE99370400440000000024', 'DE02370400440000000024'];
+        yield 'alias 01 of 98' => ['DE01370400440000000042', 'DE98370400440000000042'];
+        yield 'alias 00 of 97' => ['DE00370400440000000060', 'DE97370400440000000060'];
+    }
+
+    /**
+     * @dataProvider checksumAliasDataProvider
+     */
+    public function test_iban_validation_rejects_checksum_aliases(string $aliasIban, string $validIban): void
+    {
+        self::assertTrue($this->validator->validate(new Iban($validIban)));
+
+        try {
+            $this->validator->validate(new Iban($aliasIban), throw: true);
+            self::fail('expected InvalidChecksumException');
+        } catch (InvalidChecksumException $exception) {
+            self::assertSame(substr($validIban, 2, 2), $exception->getValidChecksum());
+        }
+    }
+
     public function test_validations_are_cleared_before_next_validation(): void
     {
         $isValid = $this->validator->validate(new Iban('DE89 3704 0044 053A 013B 00'));
