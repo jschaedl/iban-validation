@@ -1,6 +1,10 @@
 # CHANGELOG
 
-## Not yet released
+## [Version 2.8.0](https://github.com/jschaedl/iban-validation/releases/tag/v2.8.0)
+
+Released on December 13th 2026
+
+This is the last release of the 2.x series. Future development continues in 3.x.
 
 ### Changed
 
