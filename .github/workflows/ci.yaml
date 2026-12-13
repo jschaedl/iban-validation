@@ -23,6 +23,8 @@ jobs:
 
       - name: "Install dependencies"
         run: make tools
+        env:
+          GITHUB_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: "Check coding style"
         run: make cs-check
@@ -45,6 +47,8 @@ jobs:
 
       - name: "Install tools with phive"
         run: make tools
+        env:
+          GITHUB_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: "Install dependencies with composer"
         run: composer install --no-interaction --no-progress --no-suggest --optimize-autoloader
@@ -77,6 +81,8 @@ jobs:
 
       - name: "Install tools with phive"
         run: make tools
+        env:
+          GITHUB_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: "Install dependencies"
         run: composer update ${{ matrix.prefer-lowest }} --no-interaction --no-progress --optimize-autoloader
