@@ -12,13 +12,12 @@
 namespace Iban\Validation\Tests;
 
 use Iban\Validation\Iban;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class IbanTest extends TestCase
 {
-    /**
-     * @dataProvider ibanProvider
-     */
+    #[DataProvider('ibanProvider')]
     public function test_iban_creation(
         string $iban,
         string $expectedCountryCode,
@@ -41,7 +40,7 @@ final class IbanTest extends TestCase
         self::assertEquals($expectedFormatAnonymized, $iban->format(Iban::FORMAT_ANONYMIZED));
     }
 
-    public function ibanProvider(): iterable
+    public static function ibanProvider(): iterable
     {
         yield [
             'IBAN DE45 5005 0201 1241 5398 70',
@@ -110,15 +109,13 @@ final class IbanTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider bbanBankIdentifierProvider
-     */
+    #[DataProvider('bbanBankIdentifierProvider')]
     public function test_bban_bank_identifier(string $iban, string $expectedBbanBankIdentifier): void
     {
         self::assertSame($expectedBbanBankIdentifier, (new Iban($iban))->bbanBankIdentifier());
     }
 
-    public function bbanBankIdentifierProvider(): iterable
+    public static function bbanBankIdentifierProvider(): iterable
     {
         yield 'DE, starts at 1' => ['DE89370400440532013000', '37040044'];
         yield 'IT, starts at 2' => ['IT60X0542811101000000123456', '05428'];
@@ -130,15 +127,14 @@ final class IbanTest extends TestCase
 
     /**
      * Guards against registry data where the bank identifier position and pattern contradict each other.
-     *
-     * @dataProvider registryCountryProvider
      */
+    #[DataProvider('registryCountryProvider')]
     public function test_bban_bank_identifier_matches_the_registry_pattern(string $countryCode, string $exampleIban, string $bankIdentifierRegex): void
     {
         self::assertMatchesRegularExpression($bankIdentifierRegex, (new Iban($exampleIban))->bbanBankIdentifier(), $countryCode);
     }
 
-    public function registryCountryProvider(): iterable
+    public static function registryCountryProvider(): iterable
     {
         foreach (require dirname(__DIR__).'/Resource/iban_registry.php' as $countryCode => $country) {
             yield $countryCode => [$countryCode, $country['iban_electronic_format_example'], $country['bank_identifier_regex']];
