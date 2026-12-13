@@ -76,6 +76,17 @@ final class IbanTest extends TestCase
             'XXXXXXXXXXXXXXXXXXXXX0112',
         ];
 
+        yield 'bank identifier not at the start of the BBAN' => [
+            'IT60X0542811101000000123456',
+            'IT',
+            '60',
+            'X0542811101000000123456',
+            '05428',
+            'IT60X0542811101000000123456',
+            'IT60 X054 2811 1010 0000 0123 456',
+            'XXXXXXXXXXXXXXXXXXXXXXX3456',
+        ];
+
         yield [
             'PL61109010140000071219812874',
             'PL',
@@ -97,5 +108,40 @@ final class IbanTest extends TestCase
             'SC18 SSCB 1101 0000 0000 0000 1497 USD',
             'XXXXXXXXXXXXXXXXXXXXXXXXXXX7USD',
         ];
+    }
+
+    /**
+     * @dataProvider bbanBankIdentifierProvider
+     */
+    public function test_bban_bank_identifier(string $iban, string $expectedBbanBankIdentifier): void
+    {
+        self::assertSame($expectedBbanBankIdentifier, (new Iban($iban))->bbanBankIdentifier());
+    }
+
+    public function bbanBankIdentifierProvider(): iterable
+    {
+        yield 'DE, starts at 1' => ['DE89370400440532013000', '37040044'];
+        yield 'IT, starts at 2' => ['IT60X0542811101000000123456', '05428'];
+        yield 'SM, starts at 2' => ['SM86U0322509800000000270100', '03225'];
+        yield 'SK' => ['SK3112000000198742637541', '1200'];
+        yield 'JO' => ['JO94CBJO0010000000000131000302', 'CBJO'];
+        yield 'TR' => ['TR330006100519786457841326', '00061'];
+    }
+
+    /**
+     * Guards against registry data where the bank identifier position and pattern contradict each other.
+     *
+     * @dataProvider registryCountryProvider
+     */
+    public function test_bban_bank_identifier_matches_the_registry_pattern(string $countryCode, string $exampleIban, string $bankIdentifierRegex): void
+    {
+        self::assertMatchesRegularExpression($bankIdentifierRegex, (new Iban($exampleIban))->bbanBankIdentifier(), $countryCode);
+    }
+
+    public function registryCountryProvider(): iterable
+    {
+        foreach (require dirname(__DIR__).'/Resource/iban_registry.php' as $countryCode => $country) {
+            yield $countryCode => [$countryCode, $country['iban_electronic_format_example'], $country['bank_identifier_regex']];
+        }
     }
 }
