@@ -32,6 +32,31 @@
 
 ---
 
+## [Version 2.8.0](https://github.com/jschaedl/iban-validation/releases/tag/v2.8.0)
+
+Released on December 13th 2026
+
+This is the last release of the 2.x series. Future development continues in 3.x.
+
+### Changed
+
+* IBANs with the check digits `00`, `01` or `99` are now rejected. They are congruent mod 97 to `97`, `98` and `02` and were accepted before, but ISO 13616 only allows check digits from `02` to `98`. Backported from 3.x in https://github.com/jschaedl/iban-validation/pull/141. Thanks to [@SashaMIT](https://github.com/SashaMIT)!
+* The registry file is loaded only once per process instead of once per `Iban`, `Validator` and `CountryInfo` object. This mainly speeds up CLI usage without opcache, in https://github.com/jschaedl/iban-validation/pull/138. Thanks to [@jschaedl](https://github.com/jschaedl)!
+
+### Fixed
+
+* `InvalidChecksumException::getValidChecksum()` now returns the checksum that makes the IBAN valid, zero-padded to two digits, in https://github.com/jschaedl/iban-validation/pull/141. Thanks to [@SashaMIT](https://github.com/SashaMIT)!
+* `Iban::bbanBankIdentifier()` returned too many characters when the bank identifier does not start at the beginning of the BBAN (e.g. Italy, San Marino), in https://github.com/jschaedl/iban-validation/pull/136. Reported in https://github.com/jschaedl/iban-validation/issues/130. Thanks to [@absolutoffice](https://github.com/absolutoffice)!
+* Fixed error handling and parsing in `swift.php`, the script that generates the registry data, in https://github.com/jschaedl/iban-validation/pull/139. Thanks to [@jschaedl](https://github.com/jschaedl)!
+
+### Updated
+
+* Updated iban registry to version 101: added Honduras and Yemen and corrected the bank identifier data of many countries, in https://github.com/jschaedl/iban-validation/pull/126. Thanks to [@kiesiu](https://github.com/kiesiu)!
+* Updated iban registry to version 103: Brazilian bank identifiers and account types can now be alphanumeric, in https://github.com/jschaedl/iban-validation/pull/144. Thanks to [@jschaedl](https://github.com/jschaedl)!
+* Updated PHPStan to 2.x, GitHub Actions and the development tools, in https://github.com/jschaedl/iban-validation/pull/133 and https://github.com/jschaedl/iban-validation/pull/140. Thanks to [@jschaedl](https://github.com/jschaedl)!
+
+---
+
 ## [Version 2.7.0](https://github.com/jschaedl/iban-validation/releases/tag/v2.7.0)
 
 Released on December 2nd 2025
