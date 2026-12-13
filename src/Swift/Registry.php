@@ -101,32 +101,32 @@ final class Registry
         return intval($this->registry[$countryCode]['iban_length']);
     }
 
+    /**
+     * Returns the 0-based offset of the bank identifier within the BBAN.
+     *
+     * @throws UnsupportedCountryCodeException
+     */
     public function getBbanBankIdentifierStartPos(string $countryCode): int
     {
         $this->guardAgainstUnsupportedCountryCode($countryCode);
 
-        if ('' === $this->registry[$countryCode]['bank_identifier_position']) {
-            return 0;
-        }
+        $position = $this->parseBankIdentifierPosition($countryCode);
 
-        $positionString = substr($this->registry[$countryCode]['bank_identifier_position'], 0, 3);
-        $positionArray = explode('-', $positionString);
-
-        return intval(reset($positionArray)) - 1;
+        return null === $position ? 0 : $position[0] - 1;
     }
 
+    /**
+     * Returns the 1-based, inclusive end position of the bank identifier within the BBAN.
+     *
+     * @throws UnsupportedCountryCodeException
+     */
     public function getBbanBankIdentifierEndPos(string $countryCode): int
     {
         $this->guardAgainstUnsupportedCountryCode($countryCode);
 
-        if ('' === $this->registry[$countryCode]['bank_identifier_position']) {
-            return intval($this->registry[$countryCode]['iban_length']);
-        }
+        $position = $this->parseBankIdentifierPosition($countryCode);
 
-        $positionString = substr($this->registry[$countryCode]['bank_identifier_position'], 0, 3);
-        $positionArray = explode('-', $positionString);
-
-        return intval(end($positionArray));
+        return null === $position ? $this->registry[$countryCode]['iban_length'] : $position[1];
     }
 
     /**
@@ -147,6 +147,20 @@ final class Registry
         $this->guardAgainstUnsupportedCountryCode($countryCode);
 
         return strval($this->registry[$countryCode]['iban_print_format_example']);
+    }
+
+    /**
+     * Parses a position like "2-6" into its 1-based start and end. Only the first range is used if there are several (e.g. "1-5 1-4").
+     *
+     * @return array{int, int}|null
+     */
+    private function parseBankIdentifierPosition(string $countryCode): ?array
+    {
+        if (1 !== preg_match('/^(\d+)-(\d+)/', $this->registry[$countryCode]['bank_identifier_position'], $matches)) {
+            return null;
+        }
+
+        return [(int) $matches[1], (int) $matches[2]];
     }
 
     /**
