@@ -10,114 +10,109 @@
  */
 
 /**
- * This script reads the data from the iban_registry.txt provided by SWIFT and converts it into a yaml structure.
- * An up to date iban registry file can be found here: https://www.swift.com/taxonomy/term/3876.
+ * This script reads the iban_registry.txt provided by SWIFT and converts it into the PHP array used by
+ * Resource/iban_registry.php. An up to date iban registry file can be found here: https://www.swift.com/taxonomy/term/3876.
+ *
+ * Usage: php swift.php path/to/iban_registry.txt > Resource/iban_registry.php
+ *
+ * Errors are written to STDERR, so they never end up in the generated file, and the script exits with status 1.
  *
  * @author Jan Schädlich <mail@janschaedlich.de>
  */
-$usage = 'php swift.php iban_registry.txt > Resource/iban_registry.php';
-
-if (2 !== $argc) {
-    echo 'Please provide path to iban_registry file provided by SWIFT!'.PHP_EOL;
-    echo 'Use: '.$usage.PHP_EOL;
+function fail(string $message): void
+{
+    fwrite(STDERR, $message.PHP_EOL);
     exit(1);
 }
 
-$filename = __DIR__.'/'.$argv[1];
+if (2 !== $argc) {
+    fail('Please provide the path to the iban_registry file provided by SWIFT!'.PHP_EOL.'Use: php swift.php iban_registry.txt > Resource/iban_registry.php');
+}
 
-if (!file_exists($filename)) {
-    echo 'Given iban_registry file does not exist!'.PHP_EOL;
-    exit(1);
+// Accept paths relative to the working directory, absolute paths, and (for backwards compatibility) paths relative to this script.
+$filename = is_file($argv[1]) ? $argv[1] : __DIR__.'/'.$argv[1];
+
+if (!is_file($filename) || false === $lines = file($filename, FILE_IGNORE_NEW_LINES)) {
+    fail(sprintf('Given iban_registry file "%s" does not exist or can not be read!', $argv[1]));
 }
 
 require_once __DIR__.'/vendor/autoload.php';
 
 use Iban\Validation\Swift\RegexConverter;
-use Symfony\Component\Yaml\Yaml;
 
-$lines = file($filename);
+// Registry rows that are read, keyed by the label in the first column of the SWIFT file.
+$labels = [
+    'country_code' => 'IBAN prefix country code (ISO 3166)',
+    'country_name' => 'Name of country',
+    'iban_structure' => 'IBAN structure',
+    'bban_structure' => 'BBAN structure',
+    'iban_length' => 'IBAN length',
+    'bban_length' => 'BBAN length',
+    'iban_electronic_format_example' => 'IBAN electronic format example',
+    'iban_print_format_example' => 'IBAN print format example',
+    'bank_identifier_position' => 'Bank identifier position within the BBAN',
+    'bank_identifier_structure' => 'Bank identifier pattern',
+    'branch_identifier_position' => 'Branch identifier position within the BBAN',
+    'branch_identifier_structure' => 'Branch identifier pattern',
+];
 
-$countryCodes = [];
-$countryNames = [];
-$ibanStructure = [];
-$bbanStructure = [];
-$ibanLength = [];
-$bbanLength = [];
-$ibanElectronicFormatExamples = [];
-$ibanPrintFormatExamples = [];
-$branchIdentifierPosition = [];
-$branchIdentifierStructure = [];
+$rows = [];
 
-foreach ($lines as $lineNumber => $line) {
-    if (false !== strpos($line, 'IBAN prefix country code (ISO 3166)')) {
-        $countryCodes = preg_split('/\t/', $line);
-    }
-    if (false !== strpos($line, 'Name of country')) {
-        $countryNames = preg_split('/\t/', $line);
-    }
-    if (false !== strpos($line, 'IBAN structure')) {
-        $ibanStructure = preg_split('/\t/', $line);
-    }
-    if (false !== strpos($line, 'BBAN structure')) {
-        $bbanStructure = preg_split('/\t/', $line);
-    }
-    if (false !== strpos($line, 'IBAN length')) {
-        $ibanLength = preg_split('/\t/', $line);
-    }
-    if (false !== strpos($line, 'BBAN length')) {
-        $bbanLength = preg_split('/\t/', $line);
-    }
-    if (false !== strpos($line, 'IBAN electronic format example')) {
-        $ibanElectronicFormatExamples = preg_split('/\t/', $line);
-    }
-    if (false !== strpos($line, 'IBAN print format example')) {
-        $ibanPrintFormatExamples = preg_split('/\t/', $line);
-    }
-    if (false !== strpos($line, 'Bank identifier position within the BBAN')) {
-        $bankIdentifierPosition = preg_split('/\t/', $line);
-    }
-    if (false !== strpos($line, 'Bank identifier pattern')) {
-        $bankIdentifierStructure = preg_split('/\t/', $line);
-    }
-    if (false !== strpos($line, 'Branch identifier position within the BBAN')) {
-        $branchIdentifierPosition = preg_split('/\t/', $line);
-    }
-    if (false !== strpos($line, 'Branch identifier pattern')) {
-        $branchIdentifierStructure = preg_split('/\t/', $line);
+foreach ($lines as $line) {
+    $cells = explode("\t", rtrim($line, "\r\n"));
+
+    foreach ($labels as $field => $label) {
+        if (str_contains($cells[0], $label)) {
+            $rows[$field] = $cells;
+        }
     }
 }
 
+if ([] !== $missing = array_diff_key($labels, $rows)) {
+    fail('The iban_registry file is missing these rows: "'.implode('", "', $missing).'"');
+}
+
+// Returns the trimmed cell of a row for a country column, or '' if the cell is missing or "N/A".
+$cell = static function (string $field, int $column) use ($rows): string {
+    $value = trim($rows[$field][$column] ?? '');
+
+    return 'N/A' === $value ? '' : $value;
+};
+
 $regexConverter = new RegexConverter();
+$regex = static fn (string $structure): string => '' === $structure ? '' : '/^'.$regexConverter->convert($structure).'$/';
 
 $registry = [];
 
-foreach ($countryCodes as $key => $countryCode) {
-    if (0 === $key) {
+foreach (array_keys($rows['country_code']) as $column) {
+    $countryCode = $cell('country_code', $column);
+
+    if (0 === $column || '' === $countryCode) {
         continue;
     }
 
-    $registry[trim($countryCode)] = [
-        'country_name' => isset($countryNames[$key]) ? trim($countryNames[$key]) : '',
+    $registry[$countryCode] = [
+        'country_name' => $cell('country_name', $column),
 
-        'iban_structure' => isset($ibanStructure[$key]) ? trim($ibanStructure[$key]) : '',
-        'bban_structure' => isset($bbanStructure[$key]) ? trim($bbanStructure[$key]) : '',
+        'iban_structure' => $cell('iban_structure', $column),
+        'bban_structure' => $cell('bban_structure', $column),
 
-        'iban_regex' => isset($ibanStructure[$key]) ? '/^'.$regexConverter->convert(trim($ibanStructure[$key])).'$/' : '',
-        'bban_regex' => isset($bbanStructure[$key]) ? '/^'.$regexConverter->convert(trim($bbanStructure[$key])).'$/' : '',
+        'iban_regex' => $regex($cell('iban_structure', $column)),
+        'bban_regex' => $regex($cell('bban_structure', $column)),
 
-        'iban_length' => isset($ibanLength[$key]) ? intval(trim($ibanLength[$key])) : '',
-        'bban_length' => isset($bbanLength[$key]) ? intval(trim($bbanLength[$key])) : '',
+        'iban_length' => (int) $cell('iban_length', $column),
+        'bban_length' => (int) $cell('bban_length', $column),
 
-        'iban_electronic_format_example' => isset($ibanElectronicFormatExamples[$key]) ? trim($ibanElectronicFormatExamples[$key]) : '',
-        'iban_print_format_example' => isset($ibanPrintFormatExamples[$key]) ? trim($ibanPrintFormatExamples[$key]) : '',
+        'iban_electronic_format_example' => $cell('iban_electronic_format_example', $column),
+        'iban_print_format_example' => $cell('iban_print_format_example', $column),
 
-        'bank_identifier_position' => isset($bankIdentifierPosition[$key]) ? (trim('N/A' === $bankIdentifierPosition[$key] ? '' : $bankIdentifierPosition[$key])) : '',
-        'bank_identifier_structure' => isset($bankIdentifierStructure[$key]) ? (trim('N/A' === $bankIdentifierStructure[$key] ? '' : $bankIdentifierStructure[$key])) : '',
-        'bank_identifier_regex' => empty(trim('N/A' === $bankIdentifierStructure[$key] ? '' : $bankIdentifierStructure[$key])) ? '' : '/^'.$regexConverter->convert(trim($bankIdentifierStructure[$key])).'$/',
+        'bank_identifier_position' => $cell('bank_identifier_position', $column),
+        'bank_identifier_structure' => $cell('bank_identifier_structure', $column),
+        'bank_identifier_regex' => $regex($cell('bank_identifier_structure', $column)),
 
-        'branch_identifier_position' => isset($branchIdentifierPosition[$key]) ? (trim('N/A' === $branchIdentifierPosition[$key] ? '' : $branchIdentifierPosition[$key])) : '',
-        'branch_identifier_structure' => isset($branchIdentifierStructure[$key]) ? (trim('N/A' === $branchIdentifierStructure[$key] ? '' : $branchIdentifierStructure[$key])) : '',
-        'branch_identifier_regex' => empty('N/A' === trim($branchIdentifierStructure[$key]) ? '' : $branchIdentifierStructure[$key]) ? '' : '/^'.$regexConverter->convert(trim($branchIdentifierStructure[$key])).'$/',
+        'branch_identifier_position' => $cell('branch_identifier_position', $column),
+        'branch_identifier_structure' => $cell('branch_identifier_structure', $column),
+        'branch_identifier_regex' => $regex($cell('branch_identifier_structure', $column)),
     ];
 }
 
@@ -126,5 +121,3 @@ echo sprintf('# %s', basename($filename)).PHP_EOL.PHP_EOL;
 echo 'return '.PHP_EOL;
 echo var_export($registry, true);
 echo ';'.PHP_EOL;
-
-exit(0);
