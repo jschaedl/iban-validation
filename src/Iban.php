@@ -85,10 +85,9 @@ final class Iban
 
     public function bbanBankIdentifier(): string
     {
-        return substr(
-            $this->bban(),
-            $this->swiftRegistry->getBbanBankIdentifierStartPos($this->countryCode()),
-            $this->swiftRegistry->getBbanBankIdentifierEndPos($this->countryCode())
-        );
+        $startPos = $this->swiftRegistry->getBbanBankIdentifierStartPos($this->countryCode());
+        $endPos = $this->swiftRegistry->getBbanBankIdentifierEndPos($this->countryCode());
+
+        return substr($this->bban(), $startPos, $endPos - $startPos);
     }
 }

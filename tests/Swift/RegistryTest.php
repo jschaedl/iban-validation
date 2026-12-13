@@ -13,6 +13,7 @@ namespace Iban\Validation\Tests\Swift;
 
 use Iban\Validation\Swift\Exception\UnsupportedCountryCodeException;
 use Iban\Validation\Swift\Registry;
+use Iban\Validation\Swift\RegistryLoaderInterface;
 use PHPUnit\Framework\TestCase;
 
 final class RegistryTest extends TestCase
@@ -41,5 +42,35 @@ final class RegistryTest extends TestCase
         self::assertEquals($expectedData['DE']['iban_print_format_example'], $registry->getIbanPrintFormatExample('DE'));
         self::assertEquals(0, $registry->getBbanBankIdentifierStartPos('DE'));
         self::assertEquals(8, $registry->getBbanBankIdentifierEndPos('DE'));
+    }
+
+    /**
+     * @dataProvider bankIdentifierPositionProvider
+     */
+    public function test_it_should_parse_the_bank_identifier_position(string $position, int $expectedStartPos, int $expectedEndPos): void
+    {
+        $registry = new Registry(new class($position) implements RegistryLoaderInterface {
+            public function __construct(private string $position)
+            {
+            }
+
+            public function load(): array
+            {
+                return ['XX' => ['bank_identifier_position' => $this->position, 'iban_length' => 30]];
+            }
+        });
+
+        self::assertSame($expectedStartPos, $registry->getBbanBankIdentifierStartPos('XX'));
+        self::assertSame($expectedEndPos, $registry->getBbanBankIdentifierEndPos('XX'));
+    }
+
+    public function bankIdentifierPositionProvider(): iterable
+    {
+        yield 'single-digit range' => ['1-8', 0, 8];
+        yield 'range not starting at 1' => ['2-6', 1, 6];
+        yield 'two-digit end' => ['1-10', 0, 10];
+        yield 'two-digit start and end' => ['11-15', 10, 15];
+        yield 'multiple ranges, first one wins' => ['1-5 1-4', 0, 5];
+        yield 'no position falls back to whole BBAN' => ['', 0, 30];
     }
 }
