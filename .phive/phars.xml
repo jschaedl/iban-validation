@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phive xmlns="https://phar.io/phive">
   <phar name="php-cs-fixer" version="^3.0" installed="3.95.33" location="./tools/php-cs-fixer" copy="true"/>
-  <phar name="phpunit" version="^10.5" installed="10.5.67" location="./tools/phpunit" copy="true"/>
+  <phar name="phpunit" version="^11.5" installed="11.5.58" location="./tools/phpunit" copy="true"/>
   <phar name="phpstan" version="^2.0" installed="2.4.0" location="./tools/phpstan" copy="true"/>
 </phive>
