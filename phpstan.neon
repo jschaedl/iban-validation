@@ -3,6 +3,3 @@ parameters:
         - src
     level:
         max
-    ignoreErrors:
-        -
-            identifier: missingType.iterableValue
