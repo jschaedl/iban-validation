@@ -48,7 +48,7 @@ final class Validator
     public function validate(string|Iban $iban, bool $throw = false): bool
     {
         if (!$iban instanceof Iban) {
-            $iban = new Iban($iban);
+            $iban = new Iban($iban, $this->swiftRegistry);
         }
         $this->violations = [];
 
