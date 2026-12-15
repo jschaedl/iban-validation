@@ -90,4 +90,19 @@ final class Iban
 
         return substr($this->bban(), $startPos, $endPos - $startPos);
     }
+
+    /**
+     * Returns the branch identifier, or null if the country's IBANs have none.
+     */
+    public function bbanBranchIdentifier(): ?string
+    {
+        $startPos = $this->swiftRegistry->getBbanBranchIdentifierStartPos($this->countryCode());
+        $endPos = $this->swiftRegistry->getBbanBranchIdentifierEndPos($this->countryCode());
+
+        if (null === $startPos || null === $endPos) {
+            return null;
+        }
+
+        return substr($this->bban(), $startPos, $endPos - $startPos);
+    }
 }

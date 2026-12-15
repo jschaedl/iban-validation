@@ -108,6 +108,7 @@ $iban->countryCode(); // 'DE'
 $iban->checksum(); // '89'
 $iban->bban(); // '370400440532013000'
 $iban->bbanBankIdentifier(); // '37040044'
+$iban->bbanBranchIdentifier(); // null, German IBANs have no branch identifier
 $iban->format(Iban::FORMAT_PRINT); // 'DE89 3704 0044 0532 0130 00'
 $iban->format(Iban::FORMAT_ELECTRONIC); // 'DE89370400440532013000'
 $iban->format(Iban::FORMAT_ANONYMIZED); // 'XXXXXXXXXXXXXXXXXX3000'
@@ -122,6 +123,9 @@ $countryInfo->getIbanLength(); // 22
 $countryInfo->getBbanLength(); // 18
 $countryInfo->getIbanPrintExample(); // 'DE89 3704 0044 0532 0130 00'
 $countryInfo->getIbanElectronicExample(); // 'DE89370400440532013000'
+
+$registry = new \Iban\Validation\Swift\Registry();
+$registry->release(); // '202609r103', the release of the SWIFT IBAN Registry in use
 
 ```
 
