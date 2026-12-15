@@ -18,7 +18,7 @@ namespace Iban\Validation\Swift;
  *
  * @phpstan-import-type RegistryData from RegistryLoaderInterface
  */
-final class PhpRegistryLoader implements RegistryLoaderInterface
+final class PhpRegistryLoader implements ReleaseAwareRegistryLoaderInterface
 {
     /**
      * The registry file is only read once per process and shared by all instances.
@@ -26,6 +26,8 @@ final class PhpRegistryLoader implements RegistryLoaderInterface
      * @var RegistryData|null
      */
     private static ?array $registry = null;
+
+    private static ?string $release = null;
 
     /**
      * @return RegistryData
@@ -41,5 +43,18 @@ final class PhpRegistryLoader implements RegistryLoaderInterface
         }
 
         return self::$registry;
+    }
+
+    public function release(): string
+    {
+        if (null === self::$release) {
+            // The release file is written by "make iban-registry-update" and only contains the release string.
+            /** @var string $release */
+            $release = require dirname(__DIR__, 2).'/Resource/iban_registry_release.php';
+
+            self::$release = $release;
+        }
+
+        return self::$release;
     }
 }

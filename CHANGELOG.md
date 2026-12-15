@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## Unreleased
+
+### Added
+
+* `Iban::bbanBranchIdentifier()` returns the branch identifier, or `null` if the country's IBANs have none. `Registry::getBbanBranchIdentifierStartPos()` and `Registry::getBbanBranchIdentifierEndPos()` return its position within the BBAN, in https://github.com/jschaedl/iban-validation/pull/157. Thanks to [@jschaedl](https://github.com/jschaedl)!
+* `Registry::release()` returns the release of the SWIFT IBAN Registry in use, e.g. `202609r103`. Custom registry loaders can provide it by implementing the new `ReleaseAwareRegistryLoaderInterface`; otherwise `release()` returns `null`. `swift.php` now reads the release from the name of the SWIFT file and writes `Resource/iban_registry.php`, the versioned copy and `Resource/iban_registry_release.php` itself instead of printing to stdout. In https://github.com/jschaedl/iban-validation/pull/157. Thanks to [@jschaedl](https://github.com/jschaedl)!
+
+---
+
 ## [Version 3.0.0](https://github.com/jschaedl/iban-validation/releases/tag/v3.0.0)
 
 Released on December 13th 2026

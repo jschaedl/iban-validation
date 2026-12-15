@@ -14,6 +14,7 @@ namespace Iban\Validation\Tests\Swift;
 use Iban\Validation\Swift\Exception\UnsupportedCountryCodeException;
 use Iban\Validation\Swift\Registry;
 use Iban\Validation\Swift\RegistryLoaderInterface;
+use Iban\Validation\Swift\ReleaseAwareRegistryLoaderInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -71,5 +72,71 @@ final class RegistryTest extends TestCase
         yield 'two-digit start and end' => ['11-15', 10, 15];
         yield 'multiple ranges, first one wins' => ['1-5 1-4', 0, 5];
         yield 'no position falls back to whole BBAN' => ['', 0, 30];
+    }
+
+    #[DataProvider('branchIdentifierPositionProvider')]
+    public function test_it_should_parse_the_branch_identifier_position(string $position, ?int $expectedStartPos, ?int $expectedEndPos): void
+    {
+        $registry = new Registry(new class($position) implements RegistryLoaderInterface {
+            public function __construct(private string $position)
+            {
+            }
+
+            public function load(): array
+            {
+                return ['XX' => ['branch_identifier_position' => $this->position, 'iban_length' => 30]];
+            }
+        });
+
+        self::assertSame($expectedStartPos, $registry->getBbanBranchIdentifierStartPos('XX'));
+        self::assertSame($expectedEndPos, $registry->getBbanBranchIdentifierEndPos('XX'));
+    }
+
+    public static function branchIdentifierPositionProvider(): iterable
+    {
+        yield 'single-digit range' => ['5-8', 4, 8];
+        yield 'two-digit start and end' => ['10-14', 9, 14];
+        yield 'no position' => ['', null, null];
+    }
+
+    public function test_it_should_throw_UnsupportedCountryCodeException_for_the_branch_identifier_of_an_unsupported_country_code(): void
+    {
+        $this->expectException(UnsupportedCountryCodeException::class);
+
+        (new Registry())->getBbanBranchIdentifierStartPos('AA');
+    }
+
+    public function test_it_should_return_the_release_of_the_bundled_registry(): void
+    {
+        self::assertSame(require dirname(__DIR__, 2).'/Resource/iban_registry_release.php', (new Registry())->release());
+    }
+
+    public function test_it_should_return_the_release_of_a_release_aware_loader(): void
+    {
+        $registry = new Registry(new class implements ReleaseAwareRegistryLoaderInterface {
+            public function load(): array
+            {
+                return [];
+            }
+
+            public function release(): string
+            {
+                return '202001r86';
+            }
+        });
+
+        self::assertSame('202001r86', $registry->release());
+    }
+
+    public function test_it_should_return_no_release_for_a_loader_that_is_not_release_aware(): void
+    {
+        $registry = new Registry(new class implements RegistryLoaderInterface {
+            public function load(): array
+            {
+                return [];
+            }
+        });
+
+        self::assertNull($registry->release());
     }
 }

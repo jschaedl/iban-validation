@@ -27,9 +27,24 @@ final class Registry
      */
     private array $registry;
 
+    private ?string $release;
+
     public function __construct(?RegistryLoaderInterface $registryLoader = null)
     {
-        $this->registry = $registryLoader ? $registryLoader->load() : (new PhpRegistryLoader())->load();
+        $registryLoader ??= new PhpRegistryLoader();
+
+        $this->registry = $registryLoader->load();
+        $this->release = $registryLoader instanceof ReleaseAwareRegistryLoaderInterface ? $registryLoader->release() : null;
+    }
+
+    /**
+     * Returns the release of the SWIFT IBAN Registry the data comes from, e.g. "202609r103".
+     *
+     * Returns null if the registry loader does not implement ReleaseAwareRegistryLoaderInterface.
+     */
+    public function release(): ?string
+    {
+        return $this->release;
     }
 
     public function isCountryAvailable(string $countryCode): bool
@@ -110,7 +125,7 @@ final class Registry
     {
         $this->guardAgainstUnsupportedCountryCode($countryCode);
 
-        $position = $this->parseBankIdentifierPosition($countryCode);
+        $position = $this->parsePosition($this->registry[$countryCode]['bank_identifier_position']);
 
         return null === $position ? 0 : $position[0] - 1;
     }
@@ -124,9 +139,37 @@ final class Registry
     {
         $this->guardAgainstUnsupportedCountryCode($countryCode);
 
-        $position = $this->parseBankIdentifierPosition($countryCode);
+        $position = $this->parsePosition($this->registry[$countryCode]['bank_identifier_position']);
 
         return null === $position ? $this->registry[$countryCode]['iban_length'] : $position[1];
+    }
+
+    /**
+     * Returns the 0-based offset of the branch identifier within the BBAN, or null if the country has none.
+     *
+     * @throws UnsupportedCountryCodeException
+     */
+    public function getBbanBranchIdentifierStartPos(string $countryCode): ?int
+    {
+        $this->guardAgainstUnsupportedCountryCode($countryCode);
+
+        $position = $this->parsePosition($this->registry[$countryCode]['branch_identifier_position']);
+
+        return null === $position ? null : $position[0] - 1;
+    }
+
+    /**
+     * Returns the 1-based, inclusive end position of the branch identifier within the BBAN, or null if the country has none.
+     *
+     * @throws UnsupportedCountryCodeException
+     */
+    public function getBbanBranchIdentifierEndPos(string $countryCode): ?int
+    {
+        $this->guardAgainstUnsupportedCountryCode($countryCode);
+
+        $position = $this->parsePosition($this->registry[$countryCode]['branch_identifier_position']);
+
+        return null === $position ? null : $position[1];
     }
 
     /**
@@ -154,9 +197,9 @@ final class Registry
      *
      * @return array{int, int}|null
      */
-    private function parseBankIdentifierPosition(string $countryCode): ?array
+    private function parsePosition(string $position): ?array
     {
-        if (1 !== preg_match('/^(\d+)-(\d+)/', $this->registry[$countryCode]['bank_identifier_position'], $matches)) {
+        if (1 !== preg_match('/^(\d+)-(\d+)/', $position, $matches)) {
             return null;
         }
 

@@ -135,6 +135,38 @@ final class IbanTest extends TestCase
         self::assertMatchesRegularExpression($bankIdentifierRegex, (new Iban($exampleIban))->bbanBankIdentifier(), $countryCode);
     }
 
+    #[DataProvider('bbanBranchIdentifierProvider')]
+    public function test_bban_branch_identifier(string $iban, ?string $expectedBbanBranchIdentifier): void
+    {
+        self::assertSame($expectedBbanBranchIdentifier, (new Iban($iban))->bbanBranchIdentifier());
+    }
+
+    public static function bbanBranchIdentifierProvider(): iterable
+    {
+        yield 'AD' => ['AD1200012030200359100100', '2030'];
+        yield 'IT, after the bank identifier' => ['IT60X0542811101000000123456', '11101'];
+        yield 'GB' => ['GB29NWBK60161331926819', '601613'];
+        yield 'DE has no branch identifier' => ['DE89370400440532013000', null];
+    }
+
+    /**
+     * Guards against registry data where the branch identifier position and pattern contradict each other.
+     */
+    #[DataProvider('registryCountryWithBranchIdentifierProvider')]
+    public function test_bban_branch_identifier_matches_the_registry_pattern(string $countryCode, string $exampleIban, string $branchIdentifierRegex): void
+    {
+        self::assertMatchesRegularExpression($branchIdentifierRegex, (string) (new Iban($exampleIban))->bbanBranchIdentifier(), $countryCode);
+    }
+
+    public static function registryCountryWithBranchIdentifierProvider(): iterable
+    {
+        foreach (require dirname(__DIR__).'/Resource/iban_registry.php' as $countryCode => $country) {
+            if ('' !== $country['branch_identifier_position']) {
+                yield $countryCode => [$countryCode, $country['iban_electronic_format_example'], $country['branch_identifier_regex']];
+            }
+        }
+    }
+
     public static function registryCountryProvider(): iterable
     {
         foreach (require dirname(__DIR__).'/Resource/iban_registry.php' as $countryCode => $country) {

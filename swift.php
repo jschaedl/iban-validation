@@ -13,9 +13,14 @@
  * This script reads the iban_registry.txt provided by SWIFT and converts it into the PHP array used by
  * Resource/iban_registry.php. An up to date iban registry file can be found here: https://www.swift.com/taxonomy/term/3876.
  *
- * Usage: php swift.php path/to/iban_registry.txt > Resource/iban_registry.php
+ * Usage: php swift.php path/to/iban_registry_202609r103.txt
  *
- * Errors are written to STDERR, so they never end up in the generated file, and the script exits with status 1.
+ * The release (e.g. "202609r103") is read from the file name, because the SWIFT file does not contain it. The script writes:
+ *  - Resource/iban_registry_<release>.php, the converted registry kept for reference,
+ *  - Resource/iban_registry.php, the converted registry used by the library,
+ *  - Resource/iban_registry_release.php, the release used by the library.
+ *
+ * Errors are written to STDERR and the script exits with status 1. Nothing is written if the input can not be converted.
  *
  * @author Jan Schädlich <mail@janschaedlich.de>
  */
@@ -26,7 +31,7 @@ function fail(string $message): void
 }
 
 if (2 !== $argc) {
-    fail('Please provide the path to the iban_registry file provided by SWIFT!'.PHP_EOL.'Use: php swift.php iban_registry.txt > Resource/iban_registry.php');
+    fail('Please provide the path to the iban_registry file provided by SWIFT!'.PHP_EOL.'Use: php swift.php path/to/iban_registry_202609r103.txt');
 }
 
 // Accept paths relative to the working directory, absolute paths, and (for backwards compatibility) paths relative to this script.
@@ -35,6 +40,13 @@ $filename = is_file($argv[1]) ? $argv[1] : __DIR__.'/'.$argv[1];
 if (!is_file($filename) || false === $lines = file($filename, FILE_IGNORE_NEW_LINES)) {
     fail(sprintf('Given iban_registry file "%s" does not exist or can not be read!', $argv[1]));
 }
+
+// The release is only part of the file name, e.g. "iban_registry_202609r103.txt" (year, month, "r" and the release number).
+if (1 !== preg_match('/(\d{6}r\d+)/', basename($filename), $matches)) {
+    fail(sprintf('Can not find the release (e.g. "202609r103") in the file name "%s"! Please rename the file to iban_registry_<release>.txt.', basename($filename)));
+}
+
+$release = $matches[1];
 
 require_once __DIR__.'/vendor/autoload.php';
 
@@ -116,8 +128,24 @@ foreach (array_keys($rows['country_code']) as $column) {
     ];
 }
 
-echo '<?php '.PHP_EOL.PHP_EOL;
-echo sprintf('# %s', basename($filename)).PHP_EOL.PHP_EOL;
-echo 'return '.PHP_EOL;
-echo var_export($registry, true);
-echo ';'.PHP_EOL;
+$registryFile = '<?php'.PHP_EOL.PHP_EOL
+    .sprintf('// %s', basename($filename)).PHP_EOL.PHP_EOL
+    .'return '.PHP_EOL
+    .var_export($registry, true).';'.PHP_EOL;
+
+$releaseFile = '<?php'.PHP_EOL.PHP_EOL
+    .sprintf('return %s;', var_export($release, true)).PHP_EOL;
+
+$files = [
+    __DIR__.sprintf('/Resource/iban_registry_%s.php', $release) => $registryFile,
+    __DIR__.'/Resource/iban_registry.php' => $registryFile,
+    __DIR__.'/Resource/iban_registry_release.php' => $releaseFile,
+];
+
+foreach ($files as $path => $content) {
+    if (false === file_put_contents($path, $content)) {
+        fail(sprintf('Can not write "%s"!', $path));
+    }
+
+    echo sprintf('Wrote %s', substr($path, strlen(__DIR__) + 1)).PHP_EOL;
+}
