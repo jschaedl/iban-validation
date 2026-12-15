@@ -4,8 +4,8 @@
 
 ### Added
 
-* `Iban::bbanBranchIdentifier()` returns the branch identifier, or `null` if the country's IBANs have none. `Registry::getBbanBranchIdentifierStartPos()` and `Registry::getBbanBranchIdentifierEndPos()` return its position within the BBAN.
-* `Registry::release()` returns the release of the SWIFT IBAN Registry in use, e.g. `202609r103`. Custom registry loaders can provide it by implementing the new `ReleaseAwareRegistryLoaderInterface`; otherwise `release()` returns `null`.
+* `Iban::bbanBranchIdentifier()` returns the branch identifier, or `null` if the country's IBANs have none. `Registry::getBbanBranchIdentifierStartPos()` and `Registry::getBbanBranchIdentifierEndPos()` return its position within the BBAN, in https://github.com/jschaedl/iban-validation/pull/157. Thanks to [@jschaedl](https://github.com/jschaedl)!
+* `Registry::release()` returns the release of the SWIFT IBAN Registry in use, e.g. `202609r103`. Custom registry loaders can provide it by implementing the new `ReleaseAwareRegistryLoaderInterface`; otherwise `release()` returns `null`. In https://github.com/jschaedl/iban-validation/pull/157. Thanks to [@jschaedl](https://github.com/jschaedl)!
 
 ---
 
