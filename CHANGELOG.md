@@ -1,11 +1,19 @@
 # CHANGELOG
 
-## Unreleased
+## [Version 3.1.0](https://github.com/jschaedl/iban-validation/releases/tag/v3.1.0)
+
+Released on December 15th 2026
+
+3.1.0 adds access to the branch identifier and to the release of the SWIFT IBAN Registry. It is backwards compatible with 3.0.0; the only change in usage is to `swift.php`, which is not part of the installed package.
 
 ### Added
 
 * `Iban::bbanBranchIdentifier()` returns the branch identifier, or `null` if the country's IBANs have none. `Registry::getBbanBranchIdentifierStartPos()` and `Registry::getBbanBranchIdentifierEndPos()` return its position within the BBAN, in https://github.com/jschaedl/iban-validation/pull/157. Thanks to [@jschaedl](https://github.com/jschaedl)!
-* `Registry::release()` returns the release of the SWIFT IBAN Registry in use, e.g. `202609r103`. Custom registry loaders can provide it by implementing the new `ReleaseAwareRegistryLoaderInterface`; otherwise `release()` returns `null`. `swift.php` now reads the release from the name of the SWIFT file and writes `Resource/iban_registry.php`, the versioned copy and `Resource/iban_registry_release.php` itself instead of printing to stdout. In https://github.com/jschaedl/iban-validation/pull/157. Thanks to [@jschaedl](https://github.com/jschaedl)!
+* `Registry::release()` returns the release of the SWIFT IBAN Registry in use, e.g. `202609r103`. Custom registry loaders can provide it by implementing the new `ReleaseAwareRegistryLoaderInterface`; otherwise `release()` returns `null`. In https://github.com/jschaedl/iban-validation/pull/157. Thanks to [@jschaedl](https://github.com/jschaedl)!
+
+### Changed
+
+* `swift.php`, the script that generates the registry data, reads the release from the name of the SWIFT file (`iban_registry_<release>.txt`) and writes `Resource/iban_registry.php`, `Resource/iban_registry_<release>.php` and `Resource/iban_registry_release.php` itself instead of printing to stdout. Usage: `php swift.php path/to/iban_registry_<release>.txt`, or `make VERSION=<release> iban-registry-update`. In https://github.com/jschaedl/iban-validation/pull/157. Thanks to [@jschaedl](https://github.com/jschaedl)!
 
 ---
 
