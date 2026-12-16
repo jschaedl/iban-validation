@@ -47,6 +47,20 @@ final class Registry
         return $this->release;
     }
 
+    /**
+     * Returns the country codes in the registry, in alphabetical order.
+     *
+     * @return list<string>
+     */
+    public function getCountryCodes(): array
+    {
+        // PHP turns numeric-string keys (e.g. from a custom loader) into integers.
+        $countryCodes = array_map('strval', array_keys($this->registry));
+        sort($countryCodes, \SORT_STRING);
+
+        return $countryCodes;
+    }
+
     public function isCountryAvailable(string $countryCode): bool
     {
         return array_key_exists($countryCode, $this->registry);

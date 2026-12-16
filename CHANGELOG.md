@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## Unreleased
+
+### Added
+
+* `Registry::getCountryCodes()` returns the country codes in the registry, in alphabetical order, in https://github.com/jschaedl/iban-validation/pull/161. Thanks to [@jschaedl](https://github.com/jschaedl)!
+
+---
+
 ## [Version 3.1.0](https://github.com/jschaedl/iban-validation/releases/tag/v3.1.0)
 
 Released on December 15th 2026
