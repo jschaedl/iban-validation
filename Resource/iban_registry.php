@@ -615,7 +615,7 @@ return
              6 => 'YT',
              7 => 'NC',
              8 => 'BL',
-             9 => 'MF (French part)',
+             9 => 'MF',
              10 => 'PM',
              11 => 'WF',
          ],

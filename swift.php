@@ -71,14 +71,18 @@ $labels = [
     'country_code_includes' => 'Country code includes other countries/territories',
 ];
 
+// Labels are compared exactly ("SEPA country" is also the start of "SEPA country also includes"), after removing
+// what a release might add around them: non-breaking spaces (UTF-8 or Windows-1252), repeated whitespace and a trailing
+// footnote marker. The labels are ASCII, so replacing the single \xA0 byte is safe.
+$normalizeLabel = static fn (string $label): string => rtrim(trim((string) preg_replace('/\s+/', ' ', str_replace(["\xC2\xA0", "\xA0"], ' ', $label))), '* ');
+
 $rows = [];
 
 foreach ($lines as $line) {
     $cells = explode("\t", rtrim($line, "\r\n"));
 
-    // Exact match: "SEPA country" is also the start of "SEPA country also includes".
     foreach ($labels as $field => $label) {
-        if (trim($cells[0]) === $label) {
+        if ($normalizeLabel($cells[0]) === $label) {
             $rows[$field] = $cells;
         }
     }
@@ -86,6 +90,14 @@ foreach ($lines as $line) {
 
 if ([] !== $missing = array_diff_key($labels, $rows)) {
     fail('The iban_registry file is missing these rows: "'.implode('", "', $missing).'"');
+}
+
+// The file is read line by line. A quoted cell with a line break would cut its row short and shift the values of all
+// following countries, so stop instead of writing empty or wrong values.
+foreach ($rows as $field => $cells) {
+    if (count($cells) < count($rows['country_code'])) {
+        fail(sprintf('The row "%s" has %d columns, but there are %d country columns. Does a cell contain a line break?', $labels[$field], count($cells) - 1, count($rows['country_code']) - 1));
+    }
 }
 
 // Returns the trimmed cell of a row for a country column, or '' if the cell is missing or "N/A".
@@ -98,10 +110,23 @@ $cell = static function (string $field, int $column) use ($rows): string {
 $regexConverter = new RegexConverter();
 $regex = static fn (string $structure): string => '' === $structure ? '' : '/^'.$regexConverter->convert($structure).'$/';
 
-// Splits a comma-separated cell like "GF, GP, MQ" (quoted in the SWIFT file) into a list; '' gives [].
-$list = static fn (string $value): array => '' === $value
-    ? []
-    : array_map('trim', explode(',', trim($value, '"')));
+// Splits a comma-separated cell like "GF, GP, MQ" (quoted in the SWIFT file) into a list. Quotes are removed before
+// "N/A" is recognized, empty entries are dropped, and a code with a note ("MF (French part)") becomes the code ("MF"),
+// so both territory lists use the same codes. Names without an ISO 3166 code of their own (e.g. "Azores") stay as they
+// are.
+$list = static function (string $value): array {
+    $value = trim($value, ' "');
+    if ('' === $value || 'N/A' === $value) {
+        return [];
+    }
+
+    $entries = array_map(
+        static fn (string $entry): string => (string) preg_replace('/^([A-Z]{2}) \(.*\)$/', '$1', trim($entry, ' "')),
+        explode(',', $value),
+    );
+
+    return array_values(array_filter($entries, static fn (string $entry): bool => '' !== $entry));
+};
 
 $registry = [];
 

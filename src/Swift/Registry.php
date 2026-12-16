@@ -187,11 +187,14 @@ final class Registry
     }
 
     /**
-     * Returns whether the registry marks the country's IBANs as part of SEPA, or null if the loaded data doesn't say.
+     * Returns whether the registry marks the country's IBANs as part of SEPA, or null if the loaded data doesn't say
+     * (or isn't a boolean).
      *
      * The flag is maintained by SWIFT on request of national bodies and can lag behind the European Payments Council,
-     * which decides SEPA membership. It applies to the IBAN prefix; see getCountryCodeIncludes() for territories that
-     * use it without being part of SEPA.
+     * which decides SEPA membership. It applies to the IBAN prefix: getCountryCodeIncludes() lists the other countries
+     * and territories that use the prefix, SEPA or not, and getSepaCountryAlsoIncludes() the territories that are part
+     * of SEPA under it. The two lists are separate rows in the registry: e.g. French Polynesia ("PF") is only in the
+     * first, the Azores only in the second.
      *
      * @throws UnsupportedCountryCodeException
      */
@@ -199,12 +202,15 @@ final class Registry
     {
         $this->guardAgainstUnsupportedCountryCode($countryCode);
 
-        return $this->registry[$countryCode]['sepa_country'] ?? null;
+        $sepaCountry = $this->registry[$countryCode]['sepa_country'] ?? null;
+
+        return \is_bool($sepaCountry) ? $sepaCountry : null;
     }
 
     /**
-     * Returns the territories that are part of SEPA under the country's IBAN prefix, as written in the registry
-     * (e.g. "AX" for Finland, "Azores" and "Madeira" for Portugal), or null if the loaded data doesn't say.
+     * Returns the territories that are part of SEPA under the country's IBAN prefix, or null if the loaded data
+     * doesn't say. Entries are ISO 3166 codes (e.g. "AX" for Finland), except for territories without a code of their
+     * own, which the registry names (e.g. "Azores" and "Madeira" for Portugal).
      *
      * @return list<string>|null
      *
@@ -214,12 +220,13 @@ final class Registry
     {
         $this->guardAgainstUnsupportedCountryCode($countryCode);
 
-        return $this->registry[$countryCode]['sepa_country_also_includes'] ?? null;
+        return self::stringList($this->registry[$countryCode]['sepa_country_also_includes'] ?? null);
     }
 
     /**
-     * Returns the other countries and territories that use the country's IBAN prefix, as written in the registry
-     * (e.g. "IM", "JE", "GG" for the United Kingdom), or null if the loaded data doesn't say.
+     * Returns the other countries and territories that use the country's IBAN prefix, whether part of SEPA or not
+     * (e.g. "IM", "JE", "GG" for the United Kingdom), or null if the loaded data doesn't say. Entries are ISO 3166 codes,
+     * except for territories without a code of their own, which the registry names.
      *
      * @return list<string>|null
      *
@@ -229,7 +236,7 @@ final class Registry
     {
         $this->guardAgainstUnsupportedCountryCode($countryCode);
 
-        return $this->registry[$countryCode]['country_code_includes'] ?? null;
+        return self::stringList($this->registry[$countryCode]['country_code_includes'] ?? null);
     }
 
     /**
@@ -264,6 +271,27 @@ final class Registry
         }
 
         return [(int) $matches[1], (int) $matches[2]];
+    }
+
+    /**
+     * Returns the value if it is a list of strings, e.g. data from a custom loader in the expected shape, else null.
+     *
+     * @return list<string>|null
+     */
+    private static function stringList(mixed $value): ?array
+    {
+        if (!\is_array($value) || !array_is_list($value)) {
+            return null;
+        }
+
+        foreach ($value as $entry) {
+            if (!\is_string($entry)) {
+                return null;
+            }
+        }
+
+        /* @var list<string> $value */
+        return $value;
     }
 
     /**
