@@ -20,6 +20,11 @@ return
          'branch_identifier_position' => '5-8',
          'branch_identifier_structure' => '4!n',
          'branch_identifier_regex' => '/^\\d{4}$/',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'AE' => [
          'country_name' => 'United Arab Emirates (The)',
@@ -37,6 +42,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'AL' => [
          'country_name' => 'Albania',
@@ -54,6 +64,11 @@ return
          'branch_identifier_position' => '4-8',
          'branch_identifier_structure' => '5!n',
          'branch_identifier_regex' => '/^\\d{5}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'AT' => [
          'country_name' => 'Austria',
@@ -71,6 +86,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'AZ' => [
          'country_name' => 'Azerbaijan',
@@ -88,6 +108,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'BA' => [
          'country_name' => 'Bosnia and Herzegovina',
@@ -105,6 +130,11 @@ return
          'branch_identifier_position' => '4-6',
          'branch_identifier_structure' => '3!n',
          'branch_identifier_regex' => '/^\\d{3}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'BE' => [
          'country_name' => 'Belgium',
@@ -122,6 +152,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'BG' => [
          'country_name' => 'Bulgaria',
@@ -139,6 +174,11 @@ return
          'branch_identifier_position' => '5-8',
          'branch_identifier_structure' => '4!n',
          'branch_identifier_regex' => '/^\\d{4}$/',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'BH' => [
          'country_name' => 'Bahrain',
@@ -156,6 +196,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'BI' => [
          'country_name' => 'Burundi',
@@ -173,6 +218,11 @@ return
          'branch_identifier_position' => '6-10',
          'branch_identifier_structure' => '5!n',
          'branch_identifier_regex' => '/^\\d{5}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'BR' => [
          'country_name' => 'Brazil',
@@ -190,6 +240,11 @@ return
          'branch_identifier_position' => '9-13',
          'branch_identifier_structure' => '5!n',
          'branch_identifier_regex' => '/^\\d{5}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'BY' => [
          'country_name' => 'Belarus',
@@ -207,6 +262,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'CH' => [
          'country_name' => 'Switzerland',
@@ -224,6 +284,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'CR' => [
          'country_name' => 'Costa Rica',
@@ -241,6 +306,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'CY' => [
          'country_name' => 'Cyprus',
@@ -258,6 +328,11 @@ return
          'branch_identifier_position' => '4-8',
          'branch_identifier_structure' => '5!n',
          'branch_identifier_regex' => '/^\\d{5}$/',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'CZ' => [
          'country_name' => 'Czechia',
@@ -275,6 +350,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'DE' => [
          'country_name' => 'Germany',
@@ -292,6 +372,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'DJ' => [
          'country_name' => 'Djibouti',
@@ -309,6 +394,11 @@ return
          'branch_identifier_position' => '6-10',
          'branch_identifier_structure' => '5!n',
          'branch_identifier_regex' => '/^\\d{5}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'DK' => [
          'country_name' => 'Denmark',
@@ -326,6 +416,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'DO' => [
          'country_name' => 'Dominican Republic',
@@ -343,6 +438,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'EE' => [
          'country_name' => 'Estonia',
@@ -360,6 +460,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'EG' => [
          'country_name' => 'Egypt',
@@ -377,6 +482,11 @@ return
          'branch_identifier_position' => '5-8',
          'branch_identifier_structure' => '4!n',
          'branch_identifier_regex' => '/^\\d{4}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'ES' => [
          'country_name' => 'Spain',
@@ -394,6 +504,11 @@ return
          'branch_identifier_position' => '5-8',
          'branch_identifier_structure' => '4!n',
          'branch_identifier_regex' => '/^\\d{4}$/',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'FI' => [
          'country_name' => 'Finland',
@@ -411,6 +526,13 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+             0 => 'AX',
+         ],
+         'country_code_includes' => [
+             0 => 'AX',
+         ],
      ],
      'FK' => [
          'country_name' => 'Falkland Islands (Malvinas)',
@@ -428,6 +550,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'FO' => [
          'country_name' => 'Faroe Islands',
@@ -445,6 +572,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'FR' => [
          'country_name' => 'France',
@@ -462,6 +594,31 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+             0 => 'GF',
+             1 => 'GP',
+             2 => 'MQ',
+             3 => 'YT',
+             4 => 'RE',
+             5 => 'PM',
+             6 => 'BL',
+             7 => 'MF',
+         ],
+         'country_code_includes' => [
+             0 => 'GF',
+             1 => 'GP',
+             2 => 'MQ',
+             3 => 'RE',
+             4 => 'PF',
+             5 => 'TF',
+             6 => 'YT',
+             7 => 'NC',
+             8 => 'BL',
+             9 => 'MF',
+             10 => 'PM',
+             11 => 'WF',
+         ],
      ],
      'GB' => [
          'country_name' => 'United Kingdom',
@@ -479,6 +636,14 @@ return
          'branch_identifier_position' => '5-10',
          'branch_identifier_structure' => '6!n',
          'branch_identifier_regex' => '/^\\d{6}$/',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+             0 => 'IM',
+             1 => 'JE',
+             2 => 'GG',
+         ],
      ],
      'GE' => [
          'country_name' => 'Georgia',
@@ -496,6 +661,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'GI' => [
          'country_name' => 'Gibraltar',
@@ -513,6 +683,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'GL' => [
          'country_name' => 'Greenland',
@@ -530,6 +705,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'GR' => [
          'country_name' => 'Greece',
@@ -547,6 +727,11 @@ return
          'branch_identifier_position' => '4-7',
          'branch_identifier_structure' => '4!n',
          'branch_identifier_regex' => '/^\\d{4}$/',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'GT' => [
          'country_name' => 'Guatemala',
@@ -564,6 +749,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'HN' => [
          'country_name' => 'Honduras',
@@ -581,6 +771,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'HR' => [
          'country_name' => 'Croatia',
@@ -598,6 +793,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'HU' => [
          'country_name' => 'Hungary',
@@ -615,6 +815,11 @@ return
          'branch_identifier_position' => '4-7',
          'branch_identifier_structure' => '4!n',
          'branch_identifier_regex' => '/^\\d{4}$/',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'IE' => [
          'country_name' => 'Ireland',
@@ -632,6 +837,11 @@ return
          'branch_identifier_position' => '5-10',
          'branch_identifier_structure' => '6!n',
          'branch_identifier_regex' => '/^\\d{6}$/',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'IL' => [
          'country_name' => 'Israel',
@@ -649,6 +859,11 @@ return
          'branch_identifier_position' => '4-6',
          'branch_identifier_structure' => '3!n',
          'branch_identifier_regex' => '/^\\d{3}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'IQ' => [
          'country_name' => 'Iraq',
@@ -666,6 +881,11 @@ return
          'branch_identifier_position' => '5-7',
          'branch_identifier_structure' => '3!n',
          'branch_identifier_regex' => '/^\\d{3}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'IS' => [
          'country_name' => 'Iceland',
@@ -683,6 +903,11 @@ return
          'branch_identifier_position' => '3-4',
          'branch_identifier_structure' => '2!n',
          'branch_identifier_regex' => '/^\\d{2}$/',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'IT' => [
          'country_name' => 'Italy',
@@ -700,6 +925,11 @@ return
          'branch_identifier_position' => '7-11',
          'branch_identifier_structure' => '5!n',
          'branch_identifier_regex' => '/^\\d{5}$/',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'JO' => [
          'country_name' => 'Jordan',
@@ -717,6 +947,11 @@ return
          'branch_identifier_position' => '5-8',
          'branch_identifier_structure' => '4!n',
          'branch_identifier_regex' => '/^\\d{4}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'KW' => [
          'country_name' => 'Kuwait',
@@ -734,6 +969,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'KZ' => [
          'country_name' => 'Kazakhstan',
@@ -751,6 +991,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'LB' => [
          'country_name' => 'Lebanon',
@@ -768,6 +1013,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'LC' => [
          'country_name' => 'Saint Lucia',
@@ -785,6 +1035,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'LI' => [
          'country_name' => 'Liechtenstein',
@@ -802,6 +1057,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'LT' => [
          'country_name' => 'Lithuania',
@@ -819,6 +1079,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'LU' => [
          'country_name' => 'Luxembourg',
@@ -836,6 +1101,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'LV' => [
          'country_name' => 'Latvia',
@@ -853,6 +1123,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'LY' => [
          'country_name' => 'Libya',
@@ -870,6 +1145,11 @@ return
          'branch_identifier_position' => '4-6',
          'branch_identifier_structure' => '3!n',
          'branch_identifier_regex' => '/^\\d{3}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'MC' => [
          'country_name' => 'Monaco',
@@ -887,6 +1167,11 @@ return
          'branch_identifier_position' => '6-10',
          'branch_identifier_structure' => '5!n',
          'branch_identifier_regex' => '/^\\d{5}$/',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'MD' => [
          'country_name' => '"Moldova, Republic of"',
@@ -904,6 +1189,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'ME' => [
          'country_name' => 'Montenegro',
@@ -921,6 +1211,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'MK' => [
          'country_name' => 'North Macedonia',
@@ -938,6 +1233,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'MN' => [
          'country_name' => 'Mongolia',
@@ -955,6 +1255,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'MR' => [
          'country_name' => 'Mauritania',
@@ -972,6 +1277,11 @@ return
          'branch_identifier_position' => '6-10',
          'branch_identifier_structure' => '5!n',
          'branch_identifier_regex' => '/^\\d{5}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'MT' => [
          'country_name' => 'Malta',
@@ -989,6 +1299,11 @@ return
          'branch_identifier_position' => '5-9',
          'branch_identifier_structure' => '5!n',
          'branch_identifier_regex' => '/^\\d{5}$/',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'MU' => [
          'country_name' => 'Mauritius',
@@ -1006,6 +1321,11 @@ return
          'branch_identifier_position' => '7-8',
          'branch_identifier_structure' => '2!n',
          'branch_identifier_regex' => '/^\\d{2}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'NI' => [
          'country_name' => 'Nicaragua',
@@ -1023,6 +1343,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'NL' => [
          'country_name' => 'Netherlands (The)',
@@ -1040,6 +1365,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'NO' => [
          'country_name' => 'Norway',
@@ -1057,6 +1387,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'OM' => [
          'country_name' => 'Oman',
@@ -1074,6 +1409,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'PK' => [
          'country_name' => 'Pakistan',
@@ -1091,6 +1431,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'PL' => [
          'country_name' => 'Poland',
@@ -1108,6 +1453,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'PS' => [
          'country_name' => '"Palestine, State of"',
@@ -1125,6 +1475,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'PT' => [
          'country_name' => 'Portugal',
@@ -1142,6 +1497,13 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+             0 => 'Azores',
+             1 => 'Madeira',
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'QA' => [
          'country_name' => 'Qatar',
@@ -1159,6 +1521,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'RO' => [
          'country_name' => 'Romania',
@@ -1176,6 +1543,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'RS' => [
          'country_name' => 'Serbia',
@@ -1193,6 +1565,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'RU' => [
          'country_name' => 'Russian Federation',
@@ -1210,6 +1587,11 @@ return
          'branch_identifier_position' => '10-14',
          'branch_identifier_structure' => '5!n',
          'branch_identifier_regex' => '/^\\d{5}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'SA' => [
          'country_name' => 'Saudi Arabia',
@@ -1227,6 +1609,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'SC' => [
          'country_name' => 'Seychelles',
@@ -1244,6 +1631,11 @@ return
          'branch_identifier_position' => '7-8',
          'branch_identifier_structure' => '2!n',
          'branch_identifier_regex' => '/^\\d{2}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'SD' => [
          'country_name' => 'Sudan',
@@ -1261,6 +1653,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'SE' => [
          'country_name' => 'Sweden',
@@ -1278,6 +1675,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'SI' => [
          'country_name' => 'Slovenia',
@@ -1295,6 +1697,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'SK' => [
          'country_name' => 'Slovakia',
@@ -1312,6 +1719,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'SM' => [
          'country_name' => 'San Marino',
@@ -1329,6 +1741,11 @@ return
          'branch_identifier_position' => '7-11',
          'branch_identifier_structure' => '5!n',
          'branch_identifier_regex' => '/^\\d{5}$/',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'SO' => [
          'country_name' => 'Somalia',
@@ -1346,6 +1763,11 @@ return
          'branch_identifier_position' => '5-7',
          'branch_identifier_structure' => '3!n',
          'branch_identifier_regex' => '/^\\d{3}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'ST' => [
          'country_name' => 'Sao Tome and Principe',
@@ -1363,6 +1785,11 @@ return
          'branch_identifier_position' => '5-8',
          'branch_identifier_structure' => '4!n',
          'branch_identifier_regex' => '/^\\d{4}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'SV' => [
          'country_name' => 'El Salvador',
@@ -1380,6 +1807,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'TL' => [
          'country_name' => 'Timor-Leste',
@@ -1397,6 +1829,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'TN' => [
          'country_name' => 'Tunisia',
@@ -1414,6 +1851,11 @@ return
          'branch_identifier_position' => '3-5',
          'branch_identifier_structure' => '3!n',
          'branch_identifier_regex' => '/^\\d{3}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'TR' => [
          'country_name' => 'Turkiye',
@@ -1431,6 +1873,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'UA' => [
          'country_name' => 'Ukraine',
@@ -1448,6 +1895,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'VA' => [
          'country_name' => 'Holy See',
@@ -1465,6 +1917,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => true,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'VG' => [
          'country_name' => 'Virgin Islands (British)',
@@ -1482,6 +1939,11 @@ return
          'branch_identifier_position' => '',
          'branch_identifier_structure' => '',
          'branch_identifier_regex' => '',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'XK' => [
          'country_name' => 'Kosovo',
@@ -1499,6 +1961,11 @@ return
          'branch_identifier_position' => '3-4',
          'branch_identifier_structure' => '2!n',
          'branch_identifier_regex' => '/^\\d{2}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
      'YE' => [
          'country_name' => 'Yemen',
@@ -1516,5 +1983,10 @@ return
          'branch_identifier_position' => '5-8',
          'branch_identifier_structure' => '4!n',
          'branch_identifier_regex' => '/^\\d{4}$/',
+         'sepa_country' => false,
+         'sepa_country_also_includes' => [
+         ],
+         'country_code_includes' => [
+         ],
      ],
  ];

@@ -82,6 +82,103 @@ final class RegistryTest extends TestCase
         self::assertSame(['12', 'XX'], $registry->getCountryCodes());
     }
 
+    #[DataProvider('sepaProvider')]
+    public function test_it_should_give_the_sepa_information_of_the_bundled_registry(string $countryCode, bool $sepaCountry, array $alsoIncludes, array $countryCodeIncludes): void
+    {
+        $registry = new Registry();
+
+        self::assertSame($sepaCountry, $registry->isSepaCountry($countryCode));
+        self::assertSame($alsoIncludes, $registry->getSepaCountryAlsoIncludes($countryCode));
+        self::assertSame($countryCodeIncludes, $registry->getCountryCodeIncludes($countryCode));
+    }
+
+    public static function sepaProvider(): iterable
+    {
+        yield 'SEPA country' => ['DE', true, [], []];
+        yield 'not a SEPA country' => ['BR', false, [], []];
+        yield 'territory with its own code' => ['FI', true, ['AX'], ['AX']];
+        yield 'territories without a code of their own' => ['PT', true, ['Azores', 'Madeira'], []];
+        yield 'territories that use the prefix without being SEPA' => ['FR', true, ['GF', 'GP', 'MQ', 'YT', 'RE', 'PM', 'BL', 'MF'], ['GF', 'GP', 'MQ', 'RE', 'PF', 'TF', 'YT', 'NC', 'BL', 'MF', 'PM', 'WF']];
+        yield 'crown dependencies' => ['GB', true, [], ['IM', 'JE', 'GG']];
+    }
+
+    public function test_the_bundled_registry_has_sepa_information_for_every_country(): void
+    {
+        $registry = new Registry();
+        $sepaCountries = array_filter($registry->getCountryCodes(), $registry->isSepaCountry(...));
+
+        foreach ($registry->getCountryCodes() as $countryCode) {
+            self::assertIsBool($registry->isSepaCountry($countryCode), $countryCode);
+            self::assertIsList($registry->getSepaCountryAlsoIncludes($countryCode), $countryCode);
+            self::assertIsList($registry->getCountryCodeIncludes($countryCode), $countryCode);
+        }
+
+        // 202609r103: 37 IBAN prefixes are marked as SEPA.
+        self::assertCount(37, $sepaCountries);
+    }
+
+    public function test_it_should_return_null_when_a_custom_loader_has_no_sepa_information(): void
+    {
+        $registry = new Registry(new class implements RegistryLoaderInterface {
+            public function load(): array
+            {
+                return ['XX' => ['country_name' => 'Somewhere']];
+            }
+        });
+
+        self::assertNull($registry->isSepaCountry('XX'));
+        self::assertNull($registry->getSepaCountryAlsoIncludes('XX'));
+        self::assertNull($registry->getCountryCodeIncludes('XX'));
+    }
+
+    /**
+     * A custom loader with values of the wrong type, e.g. the SWIFT text "No" instead of false, must not be misread.
+     */
+    #[DataProvider('wrongSepaTypeProvider')]
+    public function test_it_should_return_null_for_sepa_information_of_the_wrong_type(mixed $sepaCountry, mixed $list): void
+    {
+        $registry = new Registry(new class($sepaCountry, $list) implements RegistryLoaderInterface {
+            public function __construct(private mixed $sepaCountry, private mixed $list)
+            {
+            }
+
+            public function load(): array
+            {
+                return ['XX' => ['sepa_country' => $this->sepaCountry, 'sepa_country_also_includes' => $this->list, 'country_code_includes' => $this->list]];
+            }
+        });
+
+        self::assertNull($registry->isSepaCountry('XX'));
+        self::assertNull($registry->getSepaCountryAlsoIncludes('XX'));
+        self::assertNull($registry->getCountryCodeIncludes('XX'));
+    }
+
+    public static function wrongSepaTypeProvider(): iterable
+    {
+        yield 'strings' => ['No', 'AX'];
+        yield 'integer and map' => [0, ['a' => 'AX']];
+        yield 'list with a non-string' => ['Yes', ['AX', 1]];
+    }
+
+    public function test_the_territory_lists_use_iso_codes_where_there_are_any(): void
+    {
+        $registry = new Registry();
+
+        foreach ($registry->getCountryCodes() as $countryCode) {
+            foreach ([...$registry->getSepaCountryAlsoIncludes($countryCode) ?? [], ...$registry->getCountryCodeIncludes($countryCode) ?? []] as $entry) {
+                // ISO 3166 codes, or names of territories without a code of their own (Azores, Madeira).
+                self::assertMatchesRegularExpression('/^([A-Z]{2}|[A-Z][a-z]+)$/', $entry, $countryCode);
+            }
+        }
+    }
+
+    public function test_it_should_throw_UnsupportedCountryCodeException_for_the_sepa_information_of_an_unsupported_country_code(): void
+    {
+        $this->expectException(UnsupportedCountryCodeException::class);
+
+        (new Registry())->isSepaCountry('AA');
+    }
+
     #[DataProvider('bankIdentifierPositionProvider')]
     public function test_it_should_parse_the_bank_identifier_position(string $position, int $expectedStartPos, int $expectedEndPos): void
     {

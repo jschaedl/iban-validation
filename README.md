@@ -123,12 +123,22 @@ $countryInfo->getIbanLength(); // 22
 $countryInfo->getBbanLength(); // 18
 $countryInfo->getIbanPrintExample(); // 'DE89 3704 0044 0532 0130 00'
 $countryInfo->getIbanElectronicExample(); // 'DE89370400440532013000'
+$countryInfo->isSepaCountry(); // true
+
+$countryInfo = new CountryInfo('FR');
+$countryInfo->getSepaCountryAlsoIncludes(); // ['GF', 'GP', 'MQ', 'YT', 'RE', 'PM', 'BL', 'MF'], territories that are part of SEPA under FR
+$countryInfo->getCountryCodeIncludes(); // ['GF', 'GP', 'MQ', 'RE', 'PF', 'TF', 'YT', 'NC', ...], territories that use FR IBANs
 
 $registry = new \Iban\Validation\Swift\Registry();
 $registry->release(); // '202609r103', the release of the SWIFT IBAN Registry in use
 $registry->getCountryCodes(); // ['AD', 'AE', 'AL', ...], all countries in the registry
 
 ```
+
+The SEPA information is the one the SWIFT IBAN Registry contains. SEPA membership is decided by the
+[European Payments Council](https://www.europeanpaymentscouncil.eu/document-library/other/epc-list-sepa-scheme-countries),
+and the registry can lag behind it: in release 202609r103, Albania, Moldova, Montenegro, North Macedonia and Serbia
+are not marked as SEPA countries, although the EPC has admitted them. Check the EPC's list if this matters for you.
 
 ---
  

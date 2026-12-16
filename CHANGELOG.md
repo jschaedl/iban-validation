@@ -4,7 +4,12 @@
 
 ### Added
 
+* `Registry::isSepaCountry()`, `Registry::getSepaCountryAlsoIncludes()` and `Registry::getCountryCodeIncludes()`, and the same on `CountryInfo`, return the SEPA information of the SWIFT IBAN Registry: whether a country's IBANs are part of SEPA, the territories that are part of SEPA under its IBAN prefix, and the territories that use its IBAN prefix. Entries are ISO 3166 codes (a note like "MF (French part)" becomes "MF"), except for territories without a code of their own, which the registry names (e.g. "Azores"). They return `null` for custom registry loaders that don't provide this data, or provide it with the wrong type. The flag follows the registry, which can lag behind the European Payments Council (see the README). In https://github.com/jschaedl/iban-validation/pull/162. Thanks to [@jschaedl](https://github.com/jschaedl)!
 * `Registry::getCountryCodes()` returns the country codes in the registry, in alphabetical order, in https://github.com/jschaedl/iban-validation/pull/161. Thanks to [@jschaedl](https://github.com/jschaedl)!
+
+### Changed
+
+* `swift.php` also reads the rows "SEPA country", "SEPA country also includes" and "Country code includes other countries/territories", and now matches row labels exactly instead of by substring ("SEPA country" is also the start of "SEPA country also includes"), ignoring non-breaking spaces, repeated whitespace and a trailing footnote marker. It stops with an error if a row has fewer columns than there are countries, e.g. because a cell contains a line break. The registry data for 202609r103 is regenerated with the new fields; all existing values are unchanged. In https://github.com/jschaedl/iban-validation/pull/162. Thanks to [@jschaedl](https://github.com/jschaedl)!
 
 ---
 
