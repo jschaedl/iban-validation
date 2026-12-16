@@ -1,6 +1,10 @@
 # CHANGELOG
 
-## Unreleased
+## [Version 3.2.0](https://github.com/jschaedl/iban-validation/releases/tag/v3.2.0)
+
+Released on December 16th 2026
+
+3.2.0 lists the countries of the SWIFT IBAN Registry and adds its SEPA information. It is backwards compatible with 3.1.0; custom registry loaders keep working, the new methods return `null` for data they don't provide.
 
 ### Added
 
