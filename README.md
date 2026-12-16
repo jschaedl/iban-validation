@@ -126,6 +126,7 @@ $countryInfo->getIbanElectronicExample(); // 'DE89370400440532013000'
 
 $registry = new \Iban\Validation\Swift\Registry();
 $registry->release(); // '202609r103', the release of the SWIFT IBAN Registry in use
+$registry->getCountryCodes(); // ['AD', 'AE', 'AL', ...], all countries in the registry
 
 ```
 

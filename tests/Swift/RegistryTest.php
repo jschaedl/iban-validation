@@ -46,6 +46,30 @@ final class RegistryTest extends TestCase
         self::assertEquals(8, $registry->getBbanBankIdentifierEndPos('DE'));
     }
 
+    public function test_it_should_list_the_country_codes_of_the_bundled_registry(): void
+    {
+        $expected = array_keys(require dirname(__DIR__, 2).'/Resource/iban_registry.php');
+        sort($expected);
+
+        $countryCodes = (new Registry())->getCountryCodes();
+
+        self::assertSame($expected, $countryCodes);
+        self::assertCount(89, $countryCodes);
+        self::assertSame('AD', $countryCodes[0]);
+    }
+
+    public function test_it_should_list_the_country_codes_of_a_custom_loader_in_alphabetical_order(): void
+    {
+        $registry = new Registry(new class implements RegistryLoaderInterface {
+            public function load(): array
+            {
+                return ['XY' => [], 'AB' => [], 'MN' => []];
+            }
+        });
+
+        self::assertSame(['AB', 'MN', 'XY'], $registry->getCountryCodes());
+    }
+
     #[DataProvider('bankIdentifierPositionProvider')]
     public function test_it_should_parse_the_bank_identifier_position(string $position, int $expectedStartPos, int $expectedEndPos): void
     {

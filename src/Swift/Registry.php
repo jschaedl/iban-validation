@@ -47,6 +47,19 @@ final class Registry
         return $this->release;
     }
 
+    /**
+     * Returns the country codes in the registry, in alphabetical order.
+     *
+     * @return list<string>
+     */
+    public function getCountryCodes(): array
+    {
+        $countryCodes = array_keys($this->registry);
+        sort($countryCodes);
+
+        return $countryCodes;
+    }
+
     public function isCountryAvailable(string $countryCode): bool
     {
         return array_key_exists($countryCode, $this->registry);
