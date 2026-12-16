@@ -187,6 +187,52 @@ final class Registry
     }
 
     /**
+     * Returns whether the registry marks the country's IBANs as part of SEPA, or null if the loaded data doesn't say.
+     *
+     * The flag is maintained by SWIFT on request of national bodies and can lag behind the European Payments Council,
+     * which decides SEPA membership. It applies to the IBAN prefix; see getCountryCodeIncludes() for territories that
+     * use it without being part of SEPA.
+     *
+     * @throws UnsupportedCountryCodeException
+     */
+    public function isSepaCountry(string $countryCode): ?bool
+    {
+        $this->guardAgainstUnsupportedCountryCode($countryCode);
+
+        return $this->registry[$countryCode]['sepa_country'] ?? null;
+    }
+
+    /**
+     * Returns the territories that are part of SEPA under the country's IBAN prefix, as written in the registry
+     * (e.g. "AX" for Finland, "Azores" and "Madeira" for Portugal), or null if the loaded data doesn't say.
+     *
+     * @return list<string>|null
+     *
+     * @throws UnsupportedCountryCodeException
+     */
+    public function getSepaCountryAlsoIncludes(string $countryCode): ?array
+    {
+        $this->guardAgainstUnsupportedCountryCode($countryCode);
+
+        return $this->registry[$countryCode]['sepa_country_also_includes'] ?? null;
+    }
+
+    /**
+     * Returns the other countries and territories that use the country's IBAN prefix, as written in the registry
+     * (e.g. "IM", "JE", "GG" for the United Kingdom), or null if the loaded data doesn't say.
+     *
+     * @return list<string>|null
+     *
+     * @throws UnsupportedCountryCodeException
+     */
+    public function getCountryCodeIncludes(string $countryCode): ?array
+    {
+        $this->guardAgainstUnsupportedCountryCode($countryCode);
+
+        return $this->registry[$countryCode]['country_code_includes'] ?? null;
+    }
+
+    /**
      * @throws UnsupportedCountryCodeException
      */
     public function getIbanElectronicFormatExample(string $countryCode): string

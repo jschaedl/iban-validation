@@ -32,6 +32,9 @@ namespace Iban\Validation\Swift;
  *     branch_identifier_position: string,
  *     branch_identifier_structure: string,
  *     branch_identifier_regex: string,
+ *     sepa_country?: bool,
+ *     sepa_country_also_includes?: list<string>,
+ *     country_code_includes?: list<string>,
  * }
  * @phpstan-type RegistryData array<string, CountryData>
  */

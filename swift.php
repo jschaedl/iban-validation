@@ -66,6 +66,9 @@ $labels = [
     'bank_identifier_structure' => 'Bank identifier pattern',
     'branch_identifier_position' => 'Branch identifier position within the BBAN',
     'branch_identifier_structure' => 'Branch identifier pattern',
+    'sepa_country' => 'SEPA country',
+    'sepa_country_also_includes' => 'SEPA country also includes',
+    'country_code_includes' => 'Country code includes other countries/territories',
 ];
 
 $rows = [];
@@ -73,8 +76,9 @@ $rows = [];
 foreach ($lines as $line) {
     $cells = explode("\t", rtrim($line, "\r\n"));
 
+    // Exact match: "SEPA country" is also the start of "SEPA country also includes".
     foreach ($labels as $field => $label) {
-        if (str_contains($cells[0], $label)) {
+        if (trim($cells[0]) === $label) {
             $rows[$field] = $cells;
         }
     }
@@ -94,6 +98,11 @@ $cell = static function (string $field, int $column) use ($rows): string {
 $regexConverter = new RegexConverter();
 $regex = static fn (string $structure): string => '' === $structure ? '' : '/^'.$regexConverter->convert($structure).'$/';
 
+// Splits a comma-separated cell like "GF, GP, MQ" (quoted in the SWIFT file) into a list; '' gives [].
+$list = static fn (string $value): array => '' === $value
+    ? []
+    : array_map('trim', explode(',', trim($value, '"')));
+
 $registry = [];
 
 foreach (array_keys($rows['country_code']) as $column) {
@@ -101,6 +110,11 @@ foreach (array_keys($rows['country_code']) as $column) {
 
     if (0 === $column || '' === $countryCode) {
         continue;
+    }
+
+    $sepaCountry = $cell('sepa_country', $column);
+    if (!in_array($sepaCountry, ['Yes', 'No'], true)) {
+        fail(sprintf('Unexpected "SEPA country" value "%s" for %s, expected "Yes" or "No".', $sepaCountry, $countryCode));
     }
 
     $registry[$countryCode] = [
@@ -125,6 +139,10 @@ foreach (array_keys($rows['country_code']) as $column) {
         'branch_identifier_position' => $cell('branch_identifier_position', $column),
         'branch_identifier_structure' => $cell('branch_identifier_structure', $column),
         'branch_identifier_regex' => $regex($cell('branch_identifier_structure', $column)),
+
+        'sepa_country' => 'Yes' === $sepaCountry,
+        'sepa_country_also_includes' => $list($cell('sepa_country_also_includes', $column)),
+        'country_code_includes' => $list($cell('country_code_includes', $column)),
     ];
 }
 

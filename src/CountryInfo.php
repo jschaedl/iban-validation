@@ -79,4 +79,32 @@ final class CountryInfo
     {
         return $this->swiftRegistry->getIbanPrintFormatExample($this->countryCode);
     }
+
+    /**
+     * @see Registry::isSepaCountry()
+     */
+    public function isSepaCountry(): ?bool
+    {
+        return $this->swiftRegistry->isSepaCountry($this->countryCode);
+    }
+
+    /**
+     * @see Registry::getSepaCountryAlsoIncludes()
+     *
+     * @return list<string>|null
+     */
+    public function getSepaCountryAlsoIncludes(): ?array
+    {
+        return $this->swiftRegistry->getSepaCountryAlsoIncludes($this->countryCode);
+    }
+
+    /**
+     * @see Registry::getCountryCodeIncludes()
+     *
+     * @return list<string>|null
+     */
+    public function getCountryCodeIncludes(): ?array
+    {
+        return $this->swiftRegistry->getCountryCodeIncludes($this->countryCode);
+    }
 }

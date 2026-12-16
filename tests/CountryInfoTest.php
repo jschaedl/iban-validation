@@ -38,5 +38,17 @@ final class CountryInfoTest extends TestCase
         self::assertEquals($expectedData['DE']['bban_length'], $countryInfo->getBbanLength());
         self::assertEquals($expectedData['DE']['iban_electronic_format_example'], $countryInfo->getIbanElectronicExample());
         self::assertEquals($expectedData['DE']['iban_print_format_example'], $countryInfo->getIbanPrintExample());
+        self::assertTrue($countryInfo->isSepaCountry());
+        self::assertSame([], $countryInfo->getSepaCountryAlsoIncludes());
+        self::assertSame([], $countryInfo->getCountryCodeIncludes());
+    }
+
+    public function test_sepa_territories(): void
+    {
+        $countryInfo = new CountryInfo('FI');
+
+        self::assertTrue($countryInfo->isSepaCountry());
+        self::assertSame(['AX'], $countryInfo->getSepaCountryAlsoIncludes());
+        self::assertSame(['AX'], $countryInfo->getCountryCodeIncludes());
     }
 }
