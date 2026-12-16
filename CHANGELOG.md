@@ -4,7 +4,7 @@
 
 ### Added
 
-* `Registry::getCountryCodes()` returns the country codes in the registry, in alphabetical order. Thanks to [@jschaedl](https://github.com/jschaedl)!
+* `Registry::getCountryCodes()` returns the country codes in the registry, in alphabetical order, in https://github.com/jschaedl/iban-validation/pull/161. Thanks to [@jschaedl](https://github.com/jschaedl)!
 
 ---
 
