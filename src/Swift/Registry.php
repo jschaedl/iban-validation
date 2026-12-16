@@ -54,8 +54,9 @@ final class Registry
      */
     public function getCountryCodes(): array
     {
-        $countryCodes = array_keys($this->registry);
-        sort($countryCodes);
+        // PHP turns numeric-string keys (e.g. from a custom loader) into integers.
+        $countryCodes = array_map('strval', array_keys($this->registry));
+        sort($countryCodes, \SORT_STRING);
 
         return $countryCodes;
     }

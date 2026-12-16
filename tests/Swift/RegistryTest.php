@@ -70,6 +70,18 @@ final class RegistryTest extends TestCase
         self::assertSame(['AB', 'MN', 'XY'], $registry->getCountryCodes());
     }
 
+    public function test_it_should_list_numeric_country_codes_as_strings(): void
+    {
+        $registry = new Registry(new class implements RegistryLoaderInterface {
+            public function load(): array
+            {
+                return ['XX' => [], '12' => []];
+            }
+        });
+
+        self::assertSame(['12', 'XX'], $registry->getCountryCodes());
+    }
+
     #[DataProvider('bankIdentifierPositionProvider')]
     public function test_it_should_parse_the_bank_identifier_position(string $position, int $expectedStartPos, int $expectedEndPos): void
     {
